@@ -1,62 +1,33 @@
 import {
   createFileRoute,
+  redirect,
   useLocation,
   useNavigate,
   useSearch,
 } from "@tanstack/react-router";
 import * as React from "react";
+import { z } from 'zod';
+
+const searchParamsSchema = z.object({
+  someParam: z.optional(z.boolean()),
+});
+
 
 export const Route = createFileRoute("/")({
   component: HomeComponent,
+  validateSearch: searchParamsSchema,
+  beforeLoad: ({search}) => {
+    if (search.someParam == null) {
+      throw redirect({
+        to: '.',
+        search: currentSearch => ({...currentSearch, someParam: true})
+      })
+    }
+  }
 });
 
 function HomeComponent() {
-  const search = useSearch({ strict: false });
-  const locationSearch = useLocation({
-    select(state) {
-      return state.search;
-    },
-  });
-  const navigate = useNavigate();
-  // @ts-expect-error: untyped
-  const valueFromSearch = search.value;
-  // @ts-expect-error: untyped
-  const valueFromLocationSearch = locationSearch.value;
-
-  const handleChange = (value: string) => {
-    // @ts-expect-error: untyped
-    navigate({ search: { value } });
-  };
-
   return (
-    <div
-      className="p-2"
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        gap: "8px",
-        width: "500px",
-      }}
-    >
-      <h3>Cursor jumps when using useSearch</h3>
-      <label>
-        useSearch - Cursor jump:
-        <br />
-        <input
-          style={{ border: "1px solid red" }}
-          value={valueFromSearch}
-          onChange={(e) => handleChange(e.target.value)}
-        />
-      </label>
-      <label>
-        useLocation select Search - Stable cursor:
-        <br />
-        <input
-          style={{ border: "1px solid green" }}
-          value={valueFromLocationSearch}
-          onChange={(e) => handleChange(e.target.value)}
-        />
-      </label>
-    </div>
-  );
+    <p>View transitions does not work on this route</p>
+  )
 }

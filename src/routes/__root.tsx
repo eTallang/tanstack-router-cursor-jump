@@ -10,15 +10,9 @@ function RootComponent() {
   return (
     <>
       <div className="p-2 flex gap-2 text-lg">
-        <Link
-          to="/"
-          activeProps={{
-            className: "font-bold",
-          }}
-          activeOptions={{ exact: true }}
-        >
-          Home
-        </Link>{" "}
+        <Link to="/">Index</Link>
+        <Link to="/about">About</Link>
+        <Link to="/home">Home</Link>
       </div>
       <hr />
       <Outlet />
